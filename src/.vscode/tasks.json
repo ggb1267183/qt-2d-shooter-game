@@ -1,0 +1,198 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "Setup Qt Environment",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "set PATH=D:\\qt\\Tools\\mingw1120_64\\bin;D:\\qt\\6.5.3\\mingw_64\\bin;%PATH% && echo Environment configured for Qt development"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "detail": "Setup Qt development environment"
+        },
+        {
+            "type": "shell", 
+            "label": "Configure CMake with Qt (Simple)",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "set PATH=D:\\qt\\Tools\\mingw1120_64\\bin;D:\\qt\\6.5.3\\mingw_64\\bin;%PATH% && set Qt6_DIR=D:\\qt\\6.5.3\\mingw_64\\lib\\cmake\\Qt6 && cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -G \"MinGW Makefiles\""
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "detail": "Configure CMake with Qt6"
+        },
+        {
+            "type": "shell",
+            "label": "Build Qt Game (Simple)",
+            "command": "cmd", 
+            "args": [
+                "/c",
+                "set PATH=D:\\qt\\Tools\\mingw1120_64\\bin;D:\\qt\\6.5.3\\mingw_64\\bin;%PATH% && cmake --build build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Build using CMake with proper environment",
+            "dependsOn": "Configure CMake with Qt (Simple)",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "type": "shell",
+            "label": "Open in Qt Creator",
+            "command": "\"D:\\qt\\Tools\\QtCreator\\bin\\qtcreator.exe\"",
+            "args": [
+                "${workspaceFolder}\\CMakeLists.txt"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "detail": "Open project in Qt Creator",
+            "presentation": {
+                "echo": true,
+                "reveal": "silent",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "type": "shell",
+            "label": "Open Pro File in Qt Creator",
+            "command": "\"D:\\qt\\Tools\\QtCreator\\bin\\qtcreator.exe\"",
+            "args": [
+                "${workspaceFolder}\\qt_programming_2024.pro"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Open .pro file in Qt Creator (recommended)",
+            "presentation": {
+                "echo": true,
+                "reveal": "silent",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "type": "shell",
+            "label": "Run Qt Game",
+            "command": "${workspaceFolder}\\build\\qt_programming_2024.exe",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "D:\\qt\\Tools\\mingw1120_64\\bin;D:\\qt\\6.5.3\\mingw_64\\bin;${env:PATH}"
+                }
+            },
+            "group": "test",
+            "detail": "Run the compiled Qt game",
+            "dependsOn": "Build Qt Game (Simple)",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new"
+            }
+        },
+        {
+            "type": "shell",
+            "label": "Build with qmake",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "set PATH=D:\\qt\\Tools\\mingw1120_64\\bin;D:\\qt\\6.5.3\\mingw_64\\bin;%PATH% && qmake qt_programming_2024.pro -o Makefile && mingw32-make"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "detail": "Build using qmake (alternative to CMake)",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "type": "shell",
+            "label": "Clean qmake build",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "set PATH=D:\\qt\\Tools\\mingw1120_64\\bin;D:\\qt\\6.5.3\\mingw_64\\bin;%PATH% && mingw32-make clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "detail": "Clean qmake build files"
+        },
+        {
+            "type": "shell",
+            "label": "Run qmake Game",
+            "command": "${workspaceFolder}\\release\\qt_programming_2024.exe",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "D:\\qt\\Tools\\mingw1120_64\\bin;D:\\qt\\6.5.3\\mingw_64\\bin;${env:PATH}"
+                }
+            },
+            "group": "test",
+            "detail": "Run the qmake compiled Qt game",
+            "dependsOn": "Build with qmake",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new"
+            }
+        },
+        {
+            "type": "shell",
+            "label": "Run Game (Direct)",
+            "command": "${workspaceFolder}\\release\\qt_programming_2024.exe",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "D:\\qt\\Tools\\mingw1120_64\\bin;D:\\qt\\6.5.3\\mingw_64\\bin;${env:PATH}"
+                }
+            },
+            "group": "test",
+            "detail": "Run the Qt game directly (no build)",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new"
+            }
+        },
+        {
+            "type": "shell",
+            "label": "Quick Run Game",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "$env:PATH = 'D:\\qt\\Tools\\mingw1120_64\\bin;D:\\qt\\6.5.3\\mingw_64\\bin;' + $env:PATH; Start-Process '.\\release\\qt_programming_2024.exe'"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "detail": "Quick run the game (recommended)"
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+# Qt项目专用
+*.user
+*.user.*
+*.autosave
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+Makefile
+*.o
+*.so
+*.dll
+*.exe
+build-*/
+debug/
+release/
+*.pro.user
+*.pro.user.*
+.idea/
+*.iml
+
+# 大文件和安装包
+*.7z
+*.zip
+*.rar
+*.tar.gz
+*.exe
+*.msi
+*.dmg
+
+# 其他
+.DS_Store
+*.log

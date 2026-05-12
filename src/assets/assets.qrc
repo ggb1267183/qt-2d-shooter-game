@@ -1,0 +1,43 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Items/Armors/OldShirt/BotW_Old_Shirt_Icon.png</file>
+        <file>Items/Armors/FlamebreakerArmor/BotW_Flamebreaker_Armor_Icon.png</file>
+        <file>Items/Armors/hat.png</file>
+        <file>Items/Armors/helmet.png</file>
+        <file>Items/Armors/hat.png</file>
+        <file>Items/Armors/helmet.png</file>
+        <file>Items/HeadEquipments/CapOfTheHero/BotW_Cap_of_the_Hero_Icon.png</file>
+        <file>Items/LegEquipments/WellWornTrousers/BotW_Well-Worn_Trousers_Icon.png</file>
+        <file>Items/Characters/Player1/idle.png</file>
+        <file>Items/Characters/Player1/walk_1.png</file>
+        <file>Items/Characters/Player1/walk_2.png</file>
+        <file>Items/Characters/Player1/jump.png</file>
+        <file>Items/Characters/Player1/crouch.png</file>
+        <file>Items/Characters/Player1/fall.png</file>
+        <file>Items/Characters/Player2/idle.png</file>
+        <file>Items/Characters/Player2/walk_1.png</file>
+        <file>Items/Characters/Player2/walk_2.png</file>
+        <file>Items/Characters/Player2/jump.png</file>
+        <file>Items/Characters/Player2/crouch.png</file>
+        <file>Items/Characters/Player2/fall.png</file>
+        <file>Items/Effects/projectile1.png</file>
+        <file>Items/Effects/projectile2.png</file>
+        <file>Items/Effects/Weapons/Fist/punch_impact1.png</file>
+        <file>Items/Effects/Weapons/Fist/punch_impact2.png</file>
+        <file>Items/Effects/Weapons/Fist/punch_swing.png</file>
+        <file>Items/Effects/Weapons/Knife/knife.png</file>
+        <file>Items/Effects/Weapons/Knife/slash_effect.png</file>
+        <file>Items/Effects/Weapons/Rifle/rifle.png</file>
+        <file>Items/Effects/Weapons/Rifle/rifl_effect.png</file>
+        <file>Items/Effects/Weapons/Sniper/sniper.png</file>
+        <file>Items/Effects/Weapons/Sniper/sniper_effect.png</file>
+        <file>Items/UI/health_bar.png.png</file>
+        <file>Items/UI/controls_hint.png</file>
+        <file>Items/Terrains/dirt.png</file>
+        <file>Items/Terrains/grass.png</file>
+        <file>Items/Terrains/ice.png</file>
+        <file>Items/Platforms/platform_dirt.png</file>
+        <file>Items/Platforms/platform_grass.png</file>
+        <file>Items/Platforms/platform_ice.png</file>
+    </qresource>
+</RCC>
